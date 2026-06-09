@@ -1,0 +1,241 @@
+/* --- التصميم العام وجرافيكس اللعبة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; 
+    -webkit-user-select: none;
+}
+
+body {
+    background: linear-gradient(135deg, #1e1e2f, #0f0f1a);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    direction: rtl; /* اتجاه النصوص العام عربي */
+}
+
+/* شاشة تسجيل الدخول واختيار المستوى */
+.auth-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 350px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 20;
+}
+
+.auth-container h2 { margin-bottom: 15px; color: #00f2fe; }
+.auth-container p { font-size: 14px; margin-bottom: 10px; color: #ccc; }
+
+.auth-container input, .auth-container select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+.auth-container select option {
+    background-color: #1e1e2f;
+    color: white;
+}
+
+.auth-container button, .btn {
+    background: linear-gradient(45deg, #0072ff, #00f2fe);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,242,254,0.4);
+}
+.auth-container button:hover, .btn:hover { transform: scale(1.05); }
+
+/* منطقة اللعبة */
+.game-wrapper {
+    display: none; 
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    max-height: 650px;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#444, #222); 
+    border-left: 6px double #fff;
+    border-right: 6px double #fff;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* خطوط الطريق في الخلفية */
+.line {
+    position: absolute;
+    width: 6px;
+    height: 90px;
+    background-color: rgba(255, 255, 255, 0.8);
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    z-index: 1;
+}
+
+/* جرافيكس سيارة اللاعب */
+.player-car {
+    position: absolute;
+    bottom: 130px; 
+    left: 185px;
+    width: 50px;
+    height: 95px;
+    background: linear-gradient(to top, #8b0000, #ff2a2a);
+    border-radius: 12px 12px 8px 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6), 0 0 15px rgba(255,0,0,0.4);
+    z-index: 5;
+}
+
+.player-car::before {
+    content: '';
+    position: absolute;
+    top: 25px; left: 6px; width: 38px; height: 18px;
+    background: linear-gradient(#111, #333);
+    border-radius: 4px;
+}
+
+.player-car::after {
+    content: '';
+    position: absolute;
+    top: -2px; width: 8px; height: 5px;
+    background: #fff; left: 7px;
+    box-shadow: 0 0 12px 4px #fff, 28px 0 0 #fff, 28px 0 12px 4px #fff;
+}
+
+/* جرافيكس السيارات المنافسة */
+.enemy-car {
+    position: absolute;
+    width: 50px;
+    height: 95px;
+    border-radius: 12px 12px 8px 8px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    z-index: 4;
+}
+.enemy-car::before {
+    content: '';
+    position: absolute;
+    top: 25px; left: 6px; width: 38px; height: 18px;
+    background: #222; border-radius: 4px;
+}
+.enemy-car::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 6px; width: 6px; height: 4px;
+    background: #ff2a2a;
+    box-shadow: 32px 0 0 #ff2a2a;
+}
+
+/* لوحة البيانات العلوية */
+.dashboard {
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dashboard span { color: #00f2fe; font-weight: bold; }
+
+/* منطقة أزرار الموبايل الثابتة هندسياً رغماً عن المتصفح */
+.mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 10;
+    direction: ltr !important; /* إجبار منطقة الأزرار على نظام الاتجاه العالمي لمنع الانعكاس */
+}
+
+.touch-btn {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    touch-action: none; 
+}
+
+/* زر اليسار: مثبت في يسار الشاشة تماماً (Left) ويحمل سهم لليسار */
+#leftBtn {
+    left: 25px;
+}
+
+/* زر اليمين: مثبت في يمين الشاشة تماماً (Right) ويحمل سهم لليمين */
+#rightBtn {
+    right: 25px;
+}
+
+.touch-btn:active {
+    background: linear-gradient(45deg, #0072ff, #00f2fe);
+    transform: scale(0.9);
+}
+
+/* شاشة الخسارة */
+.game-over {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(15, 15, 26, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    display: none;
+    z-index: 15;
+    width: 85%;
+    border: 2px solid #ff2a2a;
+    box-shadow: 0 0 30px rgba(255,42,42,0.4);
+}
+.game-over h2 { color: #ff2a2a; margin-bottom: 10px; }
+
+/* إخفاء أزرار الموبايل على الكمبيوتر */
+@media (min-width: 768px) {
+    .mobile-controls {
+        display: none;
+    }
+    .player-car {
+        bottom: 30px; 
+    }
+}
